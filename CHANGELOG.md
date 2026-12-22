@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- A recorded terminal demo in the README, with the agent and recording script in `docs/demo/`.
+
 ## [0.1.0] - 2026-12-22
 
 First public release.

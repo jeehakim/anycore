@@ -66,3 +66,12 @@ async def test_example_runs(
     output = capsys.readouterr().out
     assert output.strip(), "the example printed nothing"
     assert "Traceback" not in output
+
+
+async def test_readme_demo_agent_streams_a_tool_call_and_an_answer() -> None:
+    """The agent recorded in docs/demo.gif (see docs/demo/record.py)."""
+    namespace = runpy.run_path(str(EXAMPLES.parent / "docs" / "demo" / "agent.py"))
+
+    chunks = [chunk async for chunk in namespace["app"].stream({"prompt": "What should I wear?"})]
+    assert chunks[0] == "[tool] get_weather({'city': 'Seoul'})"
+    assert "".join(chunks[1:]) == "It is sunny and 24°C in Seoul. Pack light."

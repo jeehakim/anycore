@@ -86,7 +86,17 @@ path = "src/anycore/__init__.py"
 packages = ["src/anycore"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "examples", "docs", "README.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md"]
+include = [
+    "src",
+    "tests",
+    "examples",
+    "docs/architecture.md",
+    "docs/demo/*.py",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+]
 
 [tool.ruff]
 line-length = 100

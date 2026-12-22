@@ -15,6 +15,16 @@
   <a href="https://github.com/astral-sh/ruff"><img alt="Ruff" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json"></a>
 </p>
 
+<p align="center">
+  <img alt="A terminal session: the demo agent is served with `anycore serve` and a curl request streams a tool call and the answer back as Server-Sent Events" src="https://raw.githubusercontent.com/jeehakim/anycore/main/docs/demo.gif" width="740">
+</p>
+
+<p align="center"><sub>
+  <a href="https://github.com/jeehakim/anycore/blob/main/docs/demo/agent.py">The demo agent</a>, served over HTTP.
+  It uses the offline <code>FakeProvider</code>, a scripted stand-in for a model, so it runs with no cloud account;
+  the runtime, the tool call and the streaming are real.
+</sub></p>
+
 ---
 
 ```python

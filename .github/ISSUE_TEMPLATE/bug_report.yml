@@ -1,0 +1,51 @@
+name: Bug report
+description: Something does not work the way the docs say it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did you get instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal code to reproduce
+      description: The smallest snippet that shows the problem. `anycore.testing.FakeProvider` helps when no cloud is needed.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: traceback
+    attributes:
+      label: Error output
+      description: The full traceback, if there is one. Remove any credentials or account ids.
+      render: text
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Core runtime / sessions
+        - HTTP server / CLI
+        - Bedrock provider
+        - Azure OpenAI provider
+        - Vertex AI / Gemini provider
+        - LangGraph adapter
+        - Strands adapter
+        - CrewAI adapter
+        - ReActAgent
+        - Docs / examples
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: anycore, Python, and the relevant SDK or framework versions (`pip list` helps).
+      placeholder: anycore 0.1.0, Python 3.12, boto3 1.45
+    validations:
+      required: true

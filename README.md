@@ -8,8 +8,9 @@
 
 <p align="center">
   <a href="https://github.com/jeehakim/anycore/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/jeehakim/anycore/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://pypi.org/project/anycore/"><img alt="PyPI" src="https://img.shields.io/pypi/v/anycore?color=3775A9&logo=pypi&logoColor=white"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white">
-  <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-blue"></a>
+  <a href="https://github.com/jeehakim/anycore/blob/main/LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-blue"></a>
   <img alt="Typed" src="https://img.shields.io/badge/typing-strict-informational">
   <a href="https://github.com/astral-sh/ruff"><img alt="Ruff" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json"></a>
 </p>
@@ -88,7 +89,7 @@ The core has **zero dependencies**. You install only the cloud SDKs and framewor
 ## Install
 
 ```bash
-pip install "anycore[aws,server] @ https://github.com/jeehakim/anycore/archive/refs/heads/main.tar.gz"
+pip install "anycore[aws,server]"
 ```
 
 Pick the extras you need:
@@ -102,8 +103,7 @@ Pick the extras you need:
 | `langgraph` / `strands` / `crewai` | the framework | the matching adapter |
 | `providers` / `all` | all clouds / everything | |
 
-No extras (`pip install "anycore @ https://…"`) gives you the dependency-free core.
-A PyPI release (`pip install anycore`) is planned; see the [roadmap](#roadmap).
+Plain `pip install anycore` gives you the dependency-free core.
 
 ## Quickstart (60 seconds, no cloud account)
 
@@ -141,7 +141,7 @@ async for event in provider.stream("Count to five."):
 <summary><b>AWS Bedrock</b></summary>
 
 ```bash
-pip install "anycore[aws] @ https://github.com/jeehakim/anycore/archive/refs/heads/main.tar.gz"
+pip install "anycore[aws]"
 aws configure          # or aws sso login, an instance role, etc.
 ```
 
@@ -160,7 +160,7 @@ works. Credentials and region come from the standard boto3 chain. `model_id` fal
 <summary><b>Azure OpenAI</b></summary>
 
 ```bash
-pip install "anycore[azure] @ https://github.com/jeehakim/anycore/archive/refs/heads/main.tar.gz"
+pip install "anycore[azure]"
 export AZURE_OPENAI_ENDPOINT=https://<resource>.openai.azure.com
 export AZURE_OPENAI_DEPLOYMENT=<your deployment name>
 export AZURE_OPENAI_API_KEY=...        # or omit it and use `az login` (keyless)
@@ -185,7 +185,7 @@ With no API key the provider authenticates with Microsoft Entra ID through
 <summary><b>Google Vertex AI / Gemini</b></summary>
 
 ```bash
-pip install "anycore[gcp] @ https://github.com/jeehakim/anycore/archive/refs/heads/main.tar.gz"
+pip install "anycore[gcp]"
 gcloud auth application-default login
 export GOOGLE_CLOUD_PROJECT=<your project>
 export GOOGLE_CLOUD_LOCATION=global
@@ -265,7 +265,7 @@ print(result.text, result.steps, result.usage.total_tokens)
 ```
 
 Inside an entrypoint, use `context.model` instead of a global `provider` and the agent stays
-portable. Full, runnable versions of each are in [`examples/`](examples).
+portable. Full, runnable versions of each are in [`examples/`](https://github.com/jeehakim/anycore/tree/main/examples).
 
 ## Serve over HTTP
 
@@ -289,7 +289,7 @@ provider is unavailable). Provider error details are written to the server log, 
 callers, because cloud error messages can name accounts and roles.
 Need custom middleware, auth or extra routes? `app.asgi()` returns a regular FastAPI app.
 
-A container image is three lines of real work; see [`examples/Dockerfile`](examples/Dockerfile):
+A container image is three lines of real work; see [`examples/Dockerfile`](https://github.com/jeehakim/anycore/blob/main/examples/Dockerfile):
 
 ```bash
 docker build -f examples/Dockerfile -t anycore-quickstart . && docker run -p 8080:8080 anycore-quickstart
@@ -319,7 +319,7 @@ class RedisSessionStore:  # satisfies anycore.SessionStore
 app = AnyCore(model=provider, session_store=RedisSessionStore())
 ```
 
-[`examples/06_sqlite_session_store.py`](examples/06_sqlite_session_store.py) is a complete,
+[`examples/06_sqlite_session_store.py`](https://github.com/jeehakim/anycore/blob/main/examples/06_sqlite_session_store.py) is a complete,
 working store in about 30 lines.
 
 ## Errors you can act on
@@ -384,20 +384,20 @@ flowchart TB
 
 Three layers, each replaceable on its own: the **runtime** hosts your handler, the
 **provider protocol** normalizes models, and **adapters** translate between that protocol and
-each framework. [`docs/architecture.md`](docs/architecture.md) explains the design decisions
+each framework. [`docs/architecture.md`](https://github.com/jeehakim/anycore/blob/main/docs/architecture.md) explains the design decisions
 and how to add a provider, an adapter or a session store.
 
 ## Examples
 
 | Example | Shows |
 |---|---|
-| [`00_quickstart.py`](examples/00_quickstart.py) | Runtime, streaming and sessions, fully offline |
-| [`01_bedrock_custom.py`](examples/01_bedrock_custom.py) | Custom tool-calling agent on AWS Bedrock |
-| [`02_azure_langgraph.py`](examples/02_azure_langgraph.py) | LangGraph graph on Azure OpenAI |
-| [`03_vertex_strands.py`](examples/03_vertex_strands.py) | Strands agent on Vertex AI / Gemini |
-| [`04_multi_provider_switch.py`](examples/04_multi_provider_switch.py) | The same agent on three clouds, switched with one line |
-| [`05_crewai_adapter.py`](examples/05_crewai_adapter.py) | Two-agent CrewAI crew on any cloud |
-| [`06_sqlite_session_store.py`](examples/06_sqlite_session_store.py) | A durable `SessionStore` in ~30 lines, offline |
+| [`00_quickstart.py`](https://github.com/jeehakim/anycore/blob/main/examples/00_quickstart.py) | Runtime, streaming and sessions, fully offline |
+| [`01_bedrock_custom.py`](https://github.com/jeehakim/anycore/blob/main/examples/01_bedrock_custom.py) | Custom tool-calling agent on AWS Bedrock |
+| [`02_azure_langgraph.py`](https://github.com/jeehakim/anycore/blob/main/examples/02_azure_langgraph.py) | LangGraph graph on Azure OpenAI |
+| [`03_vertex_strands.py`](https://github.com/jeehakim/anycore/blob/main/examples/03_vertex_strands.py) | Strands agent on Vertex AI / Gemini |
+| [`04_multi_provider_switch.py`](https://github.com/jeehakim/anycore/blob/main/examples/04_multi_provider_switch.py) | The same agent on three clouds, switched with one line |
+| [`05_crewai_adapter.py`](https://github.com/jeehakim/anycore/blob/main/examples/05_crewai_adapter.py) | Two-agent CrewAI crew on any cloud |
+| [`06_sqlite_session_store.py`](https://github.com/jeehakim/anycore/blob/main/examples/06_sqlite_session_store.py) | A durable `SessionStore` in ~30 lines, offline |
 
 ## What anycore is not
 
@@ -408,7 +408,6 @@ and how to add a provider, an adapter or a session store.
 
 ## Roadmap
 
-- [ ] PyPI release (`pip install anycore`)
 - [ ] Multimodal content (images and documents) in the normalized `Message` type
 - [ ] Normalized `tool_choice` and structured output across providers
 - [ ] Retry and fallback helpers built on `ProviderError.retryable`
@@ -422,7 +421,7 @@ Have an idea or a provider you need? [Open an issue](https://github.com/jeehakim
 
 Contributions are welcome, and the codebase is small enough to read in an afternoon.
 New providers, adapters and session stores are each a single file plus tests.
-See [CONTRIBUTING.md](CONTRIBUTING.md) to get set up in two commands.
+See [CONTRIBUTING.md](https://github.com/jeehakim/anycore/blob/main/CONTRIBUTING.md) to get set up in two commands.
 
 ```bash
 pip install -e ".[dev]"
@@ -431,7 +430,7 @@ pytest
 
 ## License
 
-[Apache 2.0](LICENSE).
+[Apache 2.0](https://github.com/jeehakim/anycore/blob/main/LICENSE).
 
 anycore is an independent open-source project. It is not affiliated with, endorsed by or
 sponsored by Amazon Web Services, Microsoft or Google. Product names are trademarks of their

@@ -1,0 +1,154 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "anycore"
+dynamic = ["version"]
+description = "One agent runtime core for any cloud and any framework: AWS Bedrock, Azure OpenAI and Google Vertex AI behind a single interface, with adapters for LangGraph, Strands and CrewAI."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Jeeha Kim" }]
+keywords = [
+    "agents",
+    "ai-agents",
+    "agent-runtime",
+    "llm",
+    "multi-cloud",
+    "aws-bedrock",
+    "azure-openai",
+    "vertex-ai",
+    "gemini",
+    "langgraph",
+    "strands-agents",
+    "crewai",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+    "Framework :: AsyncIO",
+    "Framework :: FastAPI",
+    "Typing :: Typed",
+]
+# The core is dependency-free on purpose. Everything else is an opt-in extra.
+dependencies = []
+
+[project.optional-dependencies]
+# Cloud providers
+aws = ["boto3>=1.35"]
+azure = ["openai>=1.50", "azure-identity>=1.17"]
+gcp = ["google-genai>=1.21"]
+# HTTP server mode
+server = ["fastapi>=0.110", "uvicorn>=0.29"]
+# Framework adapters
+langgraph = ["langgraph>=1.0", "langchain-core>=1.0"]
+strands = ["strands-agents>=1.0"]
+crewai = ["crewai>=1.15"]
+# Bundles
+providers = ["anycore[aws,azure,gcp]"]
+all = ["anycore[aws,azure,gcp,server,langgraph,strands,crewai]"]
+dev = [
+    "anycore[aws,azure,gcp,server]",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "httpx>=0.27",
+    "ruff~=0.17.0",
+    "mypy>=1.11",
+]
+
+[project.scripts]
+anycore = "anycore.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/jeehakim/anycore"
+Documentation = "https://github.com/jeehakim/anycore/blob/main/docs/architecture.md"
+Repository = "https://github.com/jeehakim/anycore"
+Issues = "https://github.com/jeehakim/anycore/issues"
+Changelog = "https://github.com/jeehakim/anycore/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/anycore/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/anycore"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "docs", "README.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "C4",  # flake8-comprehensions
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific rules
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests import optional dependencies after `pytest.importorskip(...)`.
+"tests/**" = ["E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["anycore"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: calls a real cloud API; skipped unless credentials are configured",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning:crewai.*",
+    "ignore::DeprecationWarning:langgraph.*",
+    "ignore::DeprecationWarning:pydantic.*",
+]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src/anycore"]
+
+[[tool.mypy.overrides]]
+# Optional third-party integrations: typed loosely on purpose, since they are
+# imported lazily and may not be installed.
+module = [
+    "boto3.*",
+    "botocore.*",
+    "crewai.*",
+    "google.*",
+    "langchain_core.*",
+    "langgraph.*",
+    "strands.*",
+    "uvicorn.*",
+]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[[tool.mypy.overrides]]
+# Adapters subclass framework base classes that mypy sees as untyped (see above).
+module = ["anycore.adapters.*"]
+disallow_subclassing_any = false
